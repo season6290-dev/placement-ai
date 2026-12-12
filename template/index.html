@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Placement Prep</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen">
+  <div class="max-w-4xl mx-auto px-4 py-10">
+    <!-- Top Header -->
+    <div class="flex flex-wrap items-center justify-between gap-2 mb-8">
+      <div>
+        <h1 class="text-2xl font-bold text-white">Smart Placement Preparation System</h1>
+        <p class="text-sm text-slate-400">Login • Academic Eligibility • CV & Marksheet • Jobs & Internships with Deadline</p>
+      </div>
+      <span id="userBadge" class="hidden text-xs bg-indigo-500/20 text-indigo-300 border border-indigo-500/40 px-3 py-1 rounded-full"></span>
+    </div>
+
+    <!-- Step 1: Login -->
+    <section id="loginCard" class="bg-slate-900 border border-slate-800 rounded-2xl p-6 space-y-4">
+      <h2 class="text-lg font-semibold text-white">1. Candidate Login</h2>
+      <div class="grid sm:grid-cols-2 gap-4">
+        <input id="loginName" type="text"  placeholder="Full Name" class="bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white outline-none focus:border-indigo-500" />
+        <input id="loginEmail" type="email"  placeholder="Email Address" class="bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white outline-none focus:border-indigo-500" />
+      </div>
+      <p id="loginMsg" class="text-xs text-amber-300"></p>
+      <div class="flex flex-wrap items-center gap-3">
+        <button id="continueBtn" type="button" class="bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-medium px-5 py-2.5 rounded-lg transition cursor-pointer">
+          Continue
+        </button>
+        <button id="skipLoginBtn" type="button" class="bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-medium px-4 py-2.5 rounded-lg transition cursor-pointer">
+          Open Details Form Directly
+        </button>
+      </div>
+    </section>
+
+    <!-- Step 2 & 3: Academic Details + CV & Marksheet Upload -->
+    <section id="profileCard" class="hidden bg-slate-900 border border-slate-800 rounded-2xl p-6 space-y-6">
+      <div>
+        <h2 class="text-lg font-semibold text-white mb-3">2. Academic Details & Preferences</h2>
+        <div class="grid sm:grid-cols-2 gap-4">
+          <input id="degree" type="text" placeholder="Degree & Branch (e.g. B.Tech ECS)" class="bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white outline-none focus:border-indigo-500" />
+          <input id="cgpa" type="text" placeholder="CGPA / Percentage (e.g. 8.4 CGPA)" class="bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white outline-none focus:border-indigo-500" />
+          <input id="tenthTwelfth" type="text" placeholder="10th / 12th % or Year (Optional)" class="bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white outline-none focus:border-indigo-500" />
+          <select id="opportunityType" class="bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white outline-none focus:border-indigo-500">
+            <option value="All">All (Jobs & Internships)</option>
+            <option value="Internship">Internship Only</option>
+            <option value="Job">Full-Time Job Only</option>
+          </select>
+          <input id="targetRole" type="text" placeholder="Target Role (e.g. Web Developer, Python)" class="bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white outline-none focus:border-indigo-500" />
+          <input id="location" type="text" value="India" placeholder="Preferred Location" class="bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white outline-none focus:border-indigo-500" />
+        </div>
+      </div>
+
+      <div class="border-t border-slate-800 pt-5">
+        <h2 class="text-lg font-semibold text-white mb-3">3. Upload CV & Marksheet</h2>
+        <div class="grid sm:grid-cols-2 gap-4">
+          <label class="bg-slate-800/70 border border-dashed border-slate-600 hover:border-indigo-400 rounded-xl p-4 cursor-pointer block">
+            <span class="block text-sm font-medium text-white">Upload CV (PDF) *</span>
+            <span id="cvFileName" class="block text-xs text-slate-400 mt-1">Choose PDF file</span>
+            <input id="cvInput" type="file" accept=".pdf" class="hidden" onchange="updateFileLabel('cvInput', 'cvFileName')" />
+          </label>
+
+          <label class="bg-slate-800/70 border border-dashed border-slate-600 hover:border-indigo-400 rounded-xl p-4 cursor-pointer block">
+            <span class="block text-sm font-medium text-white">Upload Marksheet (PDF / Image) *</span>
+            <span id="marksheetFileName" class="block text-xs text-slate-400 mt-1">Choose marksheet file</span>
+            <input id="marksheetInput" type="file" accept=".pdf,.png,.jpg,.jpeg" class="hidden" onchange="updateFileLabel('marksheetInput', 'marksheetFileName')" />
+          </label>
+        </div>
+      </div>
+
+      <p id="formMsg" class="text-xs text-rose-400 hidden"></p>
+
+      <div class="flex items-center justify-between pt-2">
+        <button id="switchUserBtn" type="button" class="text-xs text-slate-400 hover:text-white cursor-pointer">Switch User</button>
+        <button id="submitBtn" type="button" class="bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-medium px-6 py-2.5 rounded-lg transition cursor-pointer">
+          Analyze & Show Options
+        </button>
+      </div>
+    </section>
+
+    <!-- Step 4: Dynamic Results -->
+    <section id="resultCard" class="hidden mt-8 bg-slate-900 border border-slate-800 rounded-2xl p-6 space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="text-lg font-semibold text-white">Eligibility & Available Options</h2>
+        <span id="atsBadge" class="text-sm font-bold px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300"></span>
+      </div>
+
+      <!-- Quick Demo Stats Strip -->
+      <div id="statsStrip" class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs"></div>
+
+      <!-- Filter + Search + Sort Controls -->
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="filter-All" type="button" onclick="setFilter('All')" class="filter-btn text-xs font-medium px-3.5 py-1.5 rounded-lg bg-indigo-600 text-white">All</button>
+          <button id="filter-Job" type="button" onclick="setFilter('Job')" class="filter-btn text-xs font-medium px-3.5 py-1.5 rounded-lg bg-slate-800 text-slate-300 hover:bg-slate-700">Job</button>
+          <button id="filter-Internship" type="button" onclick="setFilter('Internship')" class="filter-btn text-xs font-medium px-3.5 py-1.5 rounded-lg bg-slate-800 text-slate-300 hover:bg-slate-700">Internship</button>
+          <button id="filter-Eligible" type="button" onclick="setFilter('Eligible')" class="filter-btn text-xs font-medium px-3.5 py-1.5 rounded-lg bg-slate-800 text-slate-300 hover:bg-slate-700">Eligible</button>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <input id="searchRoleInput" type="text" oninput="renderFilteredOptions()" placeholder="Filter role or company..." class="bg-slate-800 border border-slate-700 rounded-lg px-3 py-1.5 text-xs text-white outline-none focus:border-indigo-500" />
+          <select id="sortSelect" onchange="renderFilteredOptions()" class="bg-slate-800 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white outline-none focus:border-indigo-500">
+            <option value="deadline">Sort: Deadline</option>
+            <option value="match_desc">Sort: Highest Match %</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="summaryBox" class="bg-slate-800/60 border border-slate-700 rounded-xl p-3.5 text-xs text-slate-300 space-y-1"></div>
+
+      <!-- Viva / System Logic Note -->
+      <div class="bg-indigo-950/40 border border-indigo-500/30 rounded-xl p-3.5 text-xs text-indigo-200 space-y-1">
+        <p class="font-semibold text-indigo-300">System Logic Summary (Demo & Viva Reference):</p>
+        <p><strong>Eligibility:</strong> Candidate CGPA vs. Role Cutoff CGPA + active deadline check (`days_left`).</p>
+        <p><strong>Semantic Match %:</strong> CV text aur Job description ke embeddings (`all-MiniLM-L6-v2`) par cosine similarity.</p>
+      </div>
+
+      <div id="optionsList" class="space-y-3 text-sm text-slate-300"></div>
+    </section>
+  </div>
+
+  <script>
+    let currentOptions = [];
+    let currentFilter = "All";
+    let detectedSkills = [];
+
+    function showMsg(id, text) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.textContent = text;
+      el.classList.remove("hidden");
+    }
+
+    function hideMsg(id) {
+      const el = document.getElementById(id);
+      if (el) el.classList.add("hidden");
+    }
+
+    function updateFileLabel(inputId, labelId) {
+      const file = document.getElementById(inputId).files[0];
+      if (file) document.getElementById(labelId).textContent = file.name;
+    }
+
+    function openProfileSection(name, email) {
+      const cleanName = name || "Koyel Pathak";
+      const cleanEmail = email || "koyelpathak47@gmail.com";
+      try {
+        localStorage.setItem("placementUser", JSON.stringify({ name: cleanName, email: cleanEmail }));
+      } catch (_) {}
+      document.getElementById("loginCard").classList.add("hidden");
+      document.getElementById("profileCard").classList.remove("hidden");
+      const badge = document.getElementById("userBadge");
+      badge.textContent = `${cleanName} (${cleanEmail})`;
+      badge.classList.remove("hidden");
+    }
+
+    function handleContinueClick() {
+      const name = (document.getElementById("loginName").value || "").trim();
+      const email = (document.getElementById("loginEmail").value || "").trim();
+      if (!name || !email) {
+        showMsg("loginMsg", "Name aur Email dono bharein ya 'Open Details Form Directly' dabayein.");
+        return;
+      }
+      openProfileSection(name, email);
+    }
+
+    function handleLogoutClick() {
+      try { localStorage.removeItem("placementUser"); } catch (_) {}
+      document.getElementById("profileCard").classList.add("hidden");
+      document.getElementById("resultCard").classList.add("hidden");
+      document.getElementById("userBadge").classList.add("hidden");
+      document.getElementById("loginCard").classList.remove("hidden");
+    }
+
+    function getRoleImprovementTips(opt, skills) {
+      const tips = [];
+      const skillText = skills.length ? skills.join(", ") : "core programming & project skills";
+
+      if (opt.is_expired) {
+        tips.push(`Deadline (${opt.deadline}) nikal chuki hai; isi role ke liye naye active listings track karein.`);
+      }
+      if (!opt.eligible && opt.required_cgpa) {
+        tips.push(`Cutoff CGPA ${opt.required_cgpa} ke mukable academic gap balance karne ke liye strong projects, internships, aur certifications highlight karein.`);
+      }
+      if ((opt.match_score ?? 0) < 60) {
+        tips.push(`Role keywords (${opt.title}) ko resume summary aur projects mein add karein; abhi detected skills: ${skillText}.`);
+      }
+      if (!tips.length && (opt.match_score ?? 0) < 75) {
+        tips.push(`Match score aur badhane ke liye "${opt.title}" se jude hands-on project metrics aur relevant keywords CV mein jodein.`);
+      }
+      return tips;
+    }
+
+    function setFilter(filterName) {
+      currentFilter = filterName;
+      document.querySelectorAll(".filter-btn").forEach(btn => {
+        btn.className = "filter-btn text-xs font-medium px-3.5 py-1.5 rounded-lg bg-slate-800 text-slate-300 hover:bg-slate-700";
+      });
+      const activeBtn = document.getElementById(`filter-${filterName}`);
+      if (activeBtn) {
+        activeBtn.className = "filter-btn text-xs font-medium px-3.5 py-1.5 rounded-lg bg-indigo-600 text-white";
+      }
+      renderFilteredOptions();
+    }
+
+    function renderFilteredOptions() {
+      const optionsList = document.getElementById("optionsList");
+      const query = (document.getElementById("searchRoleInput")?.value || "").trim().toLowerCase();
+      const sortBy = document.getElementById("sortSelect")?.value || "deadline";
+
+      let filtered = currentOptions.filter(opt => {
+        const matchesTab =
+          currentFilter === "All" ||
+          (currentFilter === "Eligible" && Boolean(opt.eligible)) ||
+          ((opt.type || "").toLowerCase() === currentFilter.toLowerCase());
+
+        const matchesSearch =
+          !query ||
+          (opt.title || "").toLowerCase().includes(query) ||
+          (opt.company || "").toLowerCase().includes(query) ||
+          (opt.platform || "").toLowerCase().includes(query);
+
+        return matchesTab && matchesSearch;
+      });
+
+      if (sortBy === "match_desc") {
+        filtered = [...filtered].sort((a, b) => (b.match_score ?? 0) - (a.match_score ?? 0));
+      }
+
+      if (!filtered.length) {
+        optionsList.innerHTML = `<p class="text-xs text-slate-400">Is filter/search ke hisaab se koi option nahi mila.</p>`;
+        return;
+      }
+
+      optionsList.innerHTML = filtered.map(opt => {
+        const tips = getRoleImprovementTips(opt, detectedSkills);
+        const tipsHtml = tips.length
+          ? `<div class="mt-2.5 pt-2.5 border-t border-slate-700/80 text-xs text-amber-200/90">
+               <p class="font-semibold text-amber-300 mb-1">Improvement Tips For This Role:</p>
+               <ul class="list-disc pl-5 space-y-0.5 text-slate-300">
+                 ${tips.map(t => `<li>${t}</li>`).join("")}
+               </ul>
+             </div>`
+          : "";
+
+        return `
+          <div class="bg-slate-800/80 border border-slate-700 rounded-xl p-4">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div class="space-y-1">
+                <div class="flex flex-wrap items-center gap-2">
+                  <p class="font-semibold text-white">${opt.title}</p>
+                  <span class="text-[11px] bg-indigo-500/20 text-indigo-300 px-2 py-0.5 rounded-full">${opt.type}</span>
+                  <span class="text-[11px] bg-amber-500/20 text-amber-300 px-2 py-0.5 rounded-full">Deadline: ${opt.deadline} (${opt.days_left}d left)</span>
+                  <span class="text-[11px] ${opt.eligible ? "bg-emerald-500/20 text-emerald-300" : "bg-rose-500/20 text-rose-300"} px-2 py-0.5 rounded-full">
+                    ${opt.eligible ? "Eligible" : "Check Gap"}
+                  </span>
+                </div>
+                <p class="text-xs text-slate-400">${opt.company} • ${opt.platform} • Match: ${opt.match_score}% • Min CGPA: ${opt.required_cgpa}</p>
+              </div>
+              ${opt.apply_link ? `<a href="${opt.apply_link}" target="_blank" class="text-xs bg-indigo-600 hover:bg-indigo-500 text-white px-3 py-1.5 rounded-lg shrink-0">Apply</a>` : ""}
+            </div>
+            ${tipsHtml}
+          </div>
+        `;
+      }).join("");
+    }
+
+    async function submitApplication() {
+      hideMsg("formMsg");
+      let user = {};
+      try { user = JSON.parse(localStorage.getItem("placementUser") || "{}"); } catch (_) {}
+
+      const cvFile = document.getElementById("cvInput").files[0];
+      const marksheetFile = document.getElementById("marksheetInput").files[0];
+      const degree = document.getElementById("degree").value.trim();
+      const cgpa = document.getElementById("cgpa").value.trim();
+
+      if (!degree || !cgpa) {
+        showMsg("formMsg", "Kripya Degree aur CGPA bharein.");
+        return;
+      }
+      if (!cvFile) {
+        showMsg("formMsg", "Kripya CV (PDF) upload karein.");
+        return;
+      }
+      if (!marksheetFile) {
+        showMsg("formMsg", "Kripya Marksheet upload karein.");
+        return;
+      }
+
+      const btn = document.getElementById("submitBtn");
+      btn.disabled = true;
+      btn.textContent = "Processing...";
+
+      const formData = new FormData();
+      formData.append("user_name", user.name || document.getElementById("loginName").value.trim() || "Koyel Pathak");
+      formData.append("user_email", user.email || document.getElementById("loginEmail").value.trim() || "koyelpathak47@gmail.com");
+      formData.append("resume", cvFile);
+      formData.append("marksheet", marksheetFile);
+      formData.append("degree", degree);
+      formData.append("cgpa", cgpa);
+      formData.append("tenth_twelfth", document.getElementById("tenthTwelfth").value.trim());
+      formData.append("opportunity_type", document.getElementById("opportunityType").value);
+      formData.append("job_role", document.getElementById("targetRole").value.trim());
+      formData.append("location", document.getElementById("location").value.trim() || "India");
+
+      try {
+        const res = await fetch("/analyze-and-find-jobs", { method: "POST", body: formData });
+        const data = await res.json();
+        renderResults(data);
+      } catch (err) {
+        showMsg("formMsg", "Error: " + err.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Analyze & Show Options";
+      }
+    }
+
+    function renderResults(data) {
+      const resultCard = document.getElementById("resultCard");
+      const summaryBox = document.getElementById("summaryBox");
+      const statsStrip = document.getElementById("statsStrip");
+      const atsBadge = document.getElementById("atsBadge");
+
+      resultCard.classList.remove("hidden");
+      atsBadge.textContent = `ATS Score: ${data.ats_analysis?.score ?? 0}/100`;
+
+      const elig = data.specific_eligibility || {};
+      detectedSkills = data.ats_analysis?.extracted_skills || [];
+      currentOptions = data.all_options_with_deadline || [];
+
+      const eligibleCount = currentOptions.filter(o => o.eligible).length;
+      const avgMatch = currentOptions.length
+        ? (currentOptions.reduce((acc, o) => acc + (Number(o.match_score) || 0), 0) / currentOptions.length).toFixed(1)
+        : "0.0";
+
+      statsStrip.innerHTML = `
+        <div class="bg-slate-800/80 border border-slate-700 rounded-xl p-3">
+          <p class="text-slate-400">Total Options</p>
+          <p class="text-base font-bold text-white mt-0.5">${currentOptions.length}</p>
+        </div>
+        <div class="bg-slate-800/80 border border-slate-700 rounded-xl p-3">
+          <p class="text-slate-400">Eligible Roles</p>
+          <p class="text-base font-bold text-emerald-300 mt-0.5">${eligibleCount}</p>
+        </div>
+        <div class="bg-slate-800/80 border border-slate-700 rounded-xl p-3">
+          <p class="text-slate-400">Avg Match Score</p>
+          <p class="text-base font-bold text-indigo-300 mt-0.5">${avgMatch}%</p>
+        </div>
+        <div class="bg-slate-800/80 border border-slate-700 rounded-xl p-3">
+          <p class="text-slate-400">Data Source</p>
+          <p class="text-xs font-semibold text-amber-300 mt-1">${data.jobs_from_cache ? "Cached (6h TTL)" : "Freshly Fetched"}</p>
+        </div>
+      `;
+
+      summaryBox.innerHTML = `
+        <p><strong class="text-white">Stored Eligibility:</strong> Min CGPA ${elig.min_cgpa ?? "N/A"} • Branches: ${(elig.allowed_branches || []).join(", ")} • Type: ${elig.preferred_type || "All"}</p>
+        <p><strong class="text-white">Detected CV Skills:</strong> ${detectedSkills.join(", ") || "None detected"}</p>
+      `;
+
+      setFilter("All");
+    }
+
+    document.getElementById("continueBtn").addEventListener("click", handleContinueClick);
+    document.getElementById("skipLoginBtn").addEventListener("click", () => openProfileSection("Koyel Pathak", "koyelpathak47@gmail.com"));
+    document.getElementById("switchUserBtn").addEventListener("click", handleLogoutClick);
+    document.getElementById("submitBtn").addEventListener("click", submitApplication);
+  </script>
+</body>
+</html>
